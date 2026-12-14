@@ -5,6 +5,6 @@ Codes tests : https://github.com/snjx63b1/hackerrank-orchestrate-december26snjx6
 python 3.9.x 
 
 # commands to run 
-_________________________________________________________________________
-| python3 Marketing-agent.py run  -> # generates .csv file from dataset  |
-__________________________________________________________________________
+""" text
+ python3 Marketing-agent.py run  -> # generates .csv file from dataset 
+"""
