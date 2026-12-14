@@ -1,0 +1,776 @@
+﻿python3 Marketing_agent.py error: ", line 16
+    "impressions": "impressions",
+                 ^
+SyntaxError: invalid syntax
+
+
+python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 239, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 241, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 196, in run
+    with open(requests_file(sample),newline="") as f, open(Out, "w", newline="") as o:
+FileNotFoundError: [Errno 2] No such file or directory: 'dataset/marketing_requests.csv'
+can you say what kind of error it is ?? and what is the solution from this error ...
+
+
+
+test cases
+$ python3 code/Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 240, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 242, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 146, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 55, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 32, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+
+
+
+test cases
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 240, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 242, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 146, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 55, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 32, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py inspect
+
+== ab_tests.sqlite
+ ab_tests: comparison_id, arm_id, delivery_id, assignment_method, changed_element, held_fixed, reported_on
+
+== ad_limits.sqlite
+ ad_limits: limit_id, scope_id, ad_id, max_spend_usd, remaining_capacity, effective_on, reported_on, reason
+
+== ads.sqlite
+ ads: ad_id, campaign_id, ad_copy, cta, media_path, ad_source, brand
+
+== case_scopes.sqlite
+ case_scopes: scope_id, case_id, country, region, audience, platform, channel, device, os, language, age_band, eligible, max_spend_usd
+
+== delivery_report.sqlite
+ delivery_report: delivery_id, scope_id, delivery_date, impressions, clicks, interactions, video_starts, spend_usd, ad_id
+
+== outcome_reports.sqlite
+ outcome_reports: report_id, delivery_id, event, stage, count, reported_on, settles_on, measurement_definition
+
+== secondary_reports.sqlite
+ secondary_reports: report_id, delivery_id, metric, numerator, denominator, window_days, reported_on, settles_on
+
+== video_segment_metrics.sqlite
+ video_segment_metrics: segment_report_id, delivery_id, segment_start_ms, segment_end_ms, playbacks_at_start, playbacks_at_end, cta_clicks, reported_on
+ 
+ 
+ 
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run requests
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 240, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 242, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 146, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 55, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 32, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run --sample
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 240, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 242, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 146, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 55, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 32, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+
+ 
+ 
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run --sample
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 240, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 242, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 146, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 55, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 32, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 240, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 242, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 146, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 55, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 32, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 38, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 252, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 211, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 156, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 65, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 42, in query
+    raise RuntimeError(f"{e} in {db_name}. Tables that exist: {tables}") from e
+RuntimeError: no such table: scopes in case_scopes.sqlite. Tables that exist: ['case_scopes']
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py inspect
+
+== ab_tests.sqlite
+ ab_tests: comparison_id, arm_id, delivery_id, assignment_method, changed_element, held_fixed, reported_on
+
+== ad_limits.sqlite
+ ad_limits: limit_id, scope_id, ad_id, max_spend_usd, remaining_capacity, effective_on, reported_on, reason
+
+== ads.sqlite
+ ads: ad_id, campaign_id, ad_copy, cta, media_path, ad_source, brand
+
+== case_scopes.sqlite
+ case_scopes: scope_id, case_id, country, region, audience, platform, channel, device, os, language, age_band, eligible, max_spend_usd
+
+== delivery_report.sqlite
+ delivery_report: delivery_id, scope_id, delivery_date, impressions, clicks, interactions, video_starts, spend_usd, ad_id
+
+== outcome_reports.sqlite
+ outcome_reports: report_id, delivery_id, event, stage, count, reported_on, settles_on, measurement_definition
+
+== secondary_reports.sqlite
+ secondary_reports: report_id, delivery_id, metric, numerator, denominator, window_days, reported_on, settles_on
+
+== video_segment_metrics.sqlite
+ video_segment_metrics: segment_report_id, delivery_id, segment_start_ms, segment_end_ms, playbacks_at_start, playbacks_at_end, cta_clicks, reported_on
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 38, in query
+    return [dict(r) for r in con.execute(sql, params).fetchall()]
+sqlite3.OperationalError: no such table: scopes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 252, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 211, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 156, in plan_case
+    for scope in get_scopes(case_id):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 65, in get_scopes
+    return query("case_scopes.sqlite", "SELECT * FROM scopes WHERE case_id = ?",(case_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 42, in query
+    raise RuntimeError(f"{e} in {db_name}. Tables that exist: {tables}") from e
+RuntimeError: no such table: scopes in case_scopes.sqlite. Tables that exist: ['case_scopes']
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py inspect
+
+== ab_tests.sqlite
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 251, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 51, in inspect_all
+    for t in query(db.name, "SELECT name FROM sqlite_master WHERE type='table' "):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 36, in query
+    cur = conn.cursor()
+NameError: name 'conn' is not defined
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py inspect
+
+== ab_tests.sqlite
+ ab_tests: comparison_id, arm_id, delivery_id, assignment_method, changed_element, held_fixed, reported_on
+
+== ad_limits.sqlite
+ ad_limits: limit_id, scope_id, ad_id, max_spend_usd, remaining_capacity, effective_on, reported_on, reason
+
+== ads.sqlite
+ ads: ad_id, campaign_id, ad_copy, cta, media_path, ad_source, brand
+
+== case_scopes.sqlite
+ case_scopes: scope_id, case_id, country, region, audience, platform, channel, device, os, language, age_band, eligible, max_spend_usd
+
+== delivery_report.sqlite
+ delivery_report: delivery_id, scope_id, delivery_date, impressions, clicks, interactions, video_starts, spend_usd, ad_id
+
+== outcome_reports.sqlite
+ outcome_reports: report_id, delivery_id, event, stage, count, reported_on, settles_on, measurement_definition
+
+== secondary_reports.sqlite
+ secondary_reports: report_id, delivery_id, metric, numerator, denominator, window_days, reported_on, settles_on
+
+== video_segment_metrics.sqlite
+ video_segment_metrics: segment_report_id, delivery_id, segment_start_ms, segment_end_ms, playbacks_at_start, playbacks_at_end, cta_clicks, reported_on
+ 
+ 
+ 
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 252, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 211, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 157, in plan_case
+    rows = get_deliveries(scope["scope_id"], as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 70, in get_deliveries
+    rows = query("delivery_report.sqlite ", sql, (scope_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 31, in query
+    raise FileNotFoundError(
+FileNotFoundError: /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset/delivery_report.sqlite  not found. Files in /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset: ['ab_tests.sqlite', 'ad_limits.sqlite', 'ads.sqlite', 'campaign_briefs', 'case_scopes.sqlite', 'delivery_report.sqlite', 'marketing_requests.csv', 'media', 'outcome_reports.sqlite', 'output.csv', 'output_json.md', 'sample_marketing_requests.csv', 'sample_output.csv', 'secondary_reports.sqlite', 'video_segment_metrics.sqlite']
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 252, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 211, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 157, in plan_case
+    rows = get_deliveries(scope["scope_id"], as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 70, in get_deliveries
+    rows = query("delivery_report.sqlite ", sql, (delivery_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 31, in query
+    raise FileNotFoundError(
+FileNotFoundError: /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset/delivery_report.sqlite  not found. Files in /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset: ['ab_tests.sqlite', 'ad_limits.sqlite', 'ads.sqlite', 'campaign_briefs', 'case_scopes.sqlite', 'delivery_report.sqlite', 'marketing_requests.csv', 'media', 'outcome_reports.sqlite', 'output.csv', 'output_json.md', 'sample_marketing_requests.csv', 'sample_output.csv', 'secondary_reports.sqlite', 'video_segment_metrics.sqlite']
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 252, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 211, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 157, in plan_case
+    rows = get_deliveries(scope["scope_id"], as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 70, in get_deliveries
+    rows = query("delivery_report.sqlite ", sql, (scope_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 31, in query
+    raise FileNotFoundError(
+FileNotFoundError: /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset/delivery_report.sqlite  not found. Files in /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset: ['ab_tests.sqlite', 'ad_limits.sqlite', 'ads.sqlite', 'campaign_briefs', 'case_scopes.sqlite', 'delivery_report.sqlite', 'marketing_requests.csv', 'media', 'outcome_reports.sqlite', 'output.csv', 'output_json.md', 'sample_marketing_requests.csv', 'sample_output.csv', 'secondary_reports.sqlite', 'video_segment_metrics.sqlite']
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py inspect
+
+== ab_tests.sqlite
+ ab_tests: comparison_id, arm_id, delivery_id, assignment_method, changed_element, held_fixed, reported_on
+
+== ad_limits.sqlite
+ ad_limits: limit_id, scope_id, ad_id, max_spend_usd, remaining_capacity, effective_on, reported_on, reason
+
+== ads.sqlite
+ ads: ad_id, campaign_id, ad_copy, cta, media_path, ad_source, brand
+
+== case_scopes.sqlite
+ case_scopes: scope_id, case_id, country, region, audience, platform, channel, device, os, language, age_band, eligible, max_spend_usd
+
+== delivery_report.sqlite
+ delivery_report: delivery_id, scope_id, delivery_date, impressions, clicks, interactions, video_starts, spend_usd, ad_id
+
+== outcome_reports.sqlite
+ outcome_reports: report_id, delivery_id, event, stage, count, reported_on, settles_on, measurement_definition
+
+== secondary_reports.sqlite
+ secondary_reports: report_id, delivery_id, metric, numerator, denominator, window_days, reported_on, settles_on
+
+== video_segment_metrics.sqlite
+ video_segment_metrics: segment_report_id, delivery_id, segment_start_ms, segment_end_ms, playbacks_at_start, playbacks_at_end, cta_clicks, reported_on
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 252, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 211, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 157, in plan_case
+    rows = get_deliveries(scope["scope_id"], as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 70, in get_deliveries
+    rows = query("delivery_report.sqlite ", sql, (scope_id,))
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 31, in query
+    raise FileNotFoundError(
+FileNotFoundError: /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset/delivery_report.sqlite  not found. Files in /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/dataset: ['ab_tests.sqlite', 'ad_limits.sqlite', 'ads.sqlite', 'campaign_briefs', 'case_scopes.sqlite', 'delivery_report.sqlite', 'marketing_requests.csv', 'media', 'outcome_reports.sqlite', 'output.csv', 'output_json.md', 'sample_marketing_requests.csv', 'sample_output.csv', 'secondary_reports.sqlite', 'video_segment_metrics.sqlite']
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py inspect
+
+== ab_tests.sqlite
+ ab_tests: comparison_id, arm_id, delivery_id, assignment_method, changed_element, held_fixed, reported_on
+
+== ad_limits.sqlite
+ ad_limits: limit_id, scope_id, ad_id, max_spend_usd, remaining_capacity, effective_on, reported_on, reason
+
+== ads.sqlite
+ ads: ad_id, campaign_id, ad_copy, cta, media_path, ad_source, brand
+
+== case_scopes.sqlite
+ case_scopes: scope_id, case_id, country, region, audience, platform, channel, device, os, language, age_band, eligible, max_spend_usd
+
+== delivery_report.sqlite
+ delivery_report: delivery_id, scope_id, delivery_date, impressions, clicks, interactions, video_starts, spend_usd, ad_id
+
+== outcome_reports.sqlite
+ outcome_reports: report_id, delivery_id, event, stage, count, reported_on, settles_on, measurement_definition
+
+== secondary_reports.sqlite
+ secondary_reports: report_id, delivery_id, metric, numerator, denominator, window_days, reported_on, settles_on
+
+== video_segment_metrics.sqlite
+ video_segment_metrics: segment_report_id, delivery_id, segment_start_ms, segment_end_ms, playbacks_at_start, playbacks_at_end, cta_clicks, reported_on
+ 
+ 
+ 
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 252, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 216, in run
+    print(f"wrote {OUT}")
+NameError: name 'OUT' is not defined
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+wrote /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/output.csv
+
+
+
+python3 Marketing_agent.py run
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 135
+    "cost_per_outcome": safe_div(spend, outs),
+    ^
+SyntaxError: invalid syntax
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 80, in <module>
+    def get_outcomes(delivery_ids: list[str],as_of: str, event:str | None) -> list[dict]:
+TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 142, in <module>
+    def reject_reason(c: dict, limit: float, min_outcomes: int = MIN_OUTCOMES):
+NameError: name 'MIN_OUTCOMES' is not defined
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 142
+    def reject_reason(c: dict, limit: float, min_outcomes: int MIN_OUTCOMES):
+                                                               ^
+SyntaxError: invalid syntax
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 142, in <module>
+    def reject_reason(c: dict, limit: float, min_outcomes: int = MIN_OUTCOMES):
+NameError: name 'MIN_OUTCOMES' is not defined
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 346, in <module>
+    "values": show_values,
+NameError: name 'show_values' is not defined
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 344, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 346, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 302, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 224, in plan_case
+    deliveries = get_deliveries(sid, as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 71, in get_deliveries
+    return query(("delivery_report.sqlite", " SELECT * FROM delivery_report WHERE scope_id = ? AND delivery_date <= ?",(scope_id, as_of) )) 
+TypeError: query() missing 1 required positional argument: 'sql'
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 346, in <module>
+    "values": show_values,
+NameError: name 'show_values' is not defined
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 364, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 367, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 302, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 224, in plan_case
+    deliveries = get_deliveries(sid, as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 71, in get_deliveries
+    return query(("delivery_report.sqlite", " SELECT * FROM delivery_report WHERE scope_id = ? AND delivery_date <= ?",(scope_id, as_of) )) 
+TypeError: query() missing 1 required positional argument: 'sql'
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 364, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 367, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 302, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 230, in plan_case
+    outcomes = get_outcomes(ids, as_of, event)
+TypeError: get_outcomes() missing 1 required positional argument: 'default'
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 364, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 367, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 302, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 230, in plan_case
+    outcomes = get_outcomes(delivery_ids, as_of, event)
+NameError: name 'delivery_ids' is not defined
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 364, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 367, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 302, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 230, in plan_case
+    outcomes = get_outcomes(ids, ad_of, event)
+TypeError: get_outcomes() missing 1 required positional argument: 'default'
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 367, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 370, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 322, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 250, in plan_case
+    outcomes = get_outcomes(ids, as_of, event)
+TypeError: get_outcomes() missing 1 required positional argument: 'default'
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 364, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 367, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 302, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 230, in plan_case
+    outcomes = get_outcomes(ids, as_of, event,default)
+NameError: name 'default' is not defined
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 230
+    outcomes = get_outcomes(ids, as_of, event,default:None)
+                                                     ^
+SyntaxError: invalid syntax
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 388, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 391, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 346, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 275, in plan_case
+    secondary = get_secondary(ids, as_of, metric)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 133, in get_secondary
+    f"SELECT * FROM secondary_reports WHERE delivery_id IN ({q})", tuple(*delivery_id,))
+TypeError: tuple expected at most 1 argument, got 2
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 279, in plan_case
+    secondary = get_secondary(ids, as_of, metric)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 135, in get_secondary
+    extra += (metric,)
+TypeError: can only concatenate str (not "tuple") to str
+
+
+
+python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 279, in plan_case
+    secondary = get_secondary(ids, as_of, metric)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 135, in get_secondary
+    extra += (metric,)
+TypeError: can only concatenate str (not "tuple") to str
+
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 280, in plan_case
+    limits = get_ad_limits(sid, as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 117, in get_ad_limits
+    return {r["ad_id"]: r for r in latest(rows["ad_id"])}
+TypeError: list indices must be integers or slices, not str
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 280, in plan_case
+    limits = get_ad_limits(sid, as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 117, in get_ad_limits
+    return {r["scope_id"]: r for r in latest(rows["scope_id"])}
+TypeError: list indices must be integers or slices, not str
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 280, in plan_case
+    limits = get_ad_limits(sid, as_of)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 117, in get_ad_limits
+    return {r["ad_id"]: r for r in latest(rows["ad_id"])}
+TypeError: list indices must be integers or slices, not str
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 304, in plan_case
+    plan, unalloc = allocate(cands, budget, limit, scope_caps)
+NameError: name 'limit' is not defined
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 304, in plan_case
+    plan, unalloc = allocate(cands, budget, limit, scope_caps)
+NameError: name 'limit' is not defined
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 392, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 395, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 350, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 304, in plan_case
+    plan, unalloc = allocate(cands, budget, sec, scope_caps)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in allocate
+    ok = [c for c in candiates if reject_reason(c, sec) is None]
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 201, in <listcomp>
+    ok = [c for c in candiates if reject_reason(c, sec) is None]
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 191, in reject_reason
+    if not passes_secondary(c["secondary_rate"], *sec):
+NameError: name 'passes_secondary' is not defined
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+Traceback (most recent call last):
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 408, in <module>
+    {
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 411, in <lambda>
+    "run": lambda: run(sample),
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 366, in run
+    row = plan_case(req)
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 322, in plan_case
+    rejected = Counter(r for c in cands if (r := reject_reason(c, sec)))
+NameError: name 'Counter' is not defined
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+  File "/home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/code/Marketing_agent.py", line 6
+    form collections import Counter
+         ^
+SyntaxError: invalid syntax
+
+
+snx7b8w@Dell-Latitude-7480:~/Documents/Dev-Projects/hackerrank-orchestrate-december26/code
+$ python3 Marketing_agent.py run
+request columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+Warning: no success_event in the request; summing ALL outcome events
+wrote /home/snx7b8w/Documents/Dev-Projects/hackerrank-orchestrate-december26/output.csv
