@@ -6,5 +6,8 @@ python 3.9.x
 
 # commands to run 
 ``` text
- python3 Marketing-agent.py run  -> # generates .csv file from dataset 
+ python3 Marketing-agent.py run  ->  generates .csv file from dataset 
+```
+``` text
+ python3 Marketing-agent.py eval  ->  evaluate output.csv 
 ```
